@@ -40,7 +40,11 @@ git config --global user.name
 git config --global user.email
 ```
 
-**Check:** a Git version and your configured name/email appear. Git identity is separate from GitHub authentication. For HTTPS pushes, sign in through the browser credential prompt if available. GitHub account passwords are not accepted for Git operations. Ask a helper if authentication fails; never share a token or password.
+> [!IMPORTANT]
+> **Check:** a Git version and your configured name/email appear.
+
+> [!NOTE]
+> Git identity is separate from GitHub authentication. For HTTPS pushes, sign in through the browser credential prompt if available. GitHub account passwords are not accepted for Git operations. Ask a helper if authentication fails; never share a token or password.
 
 ## 1. Git vs. GitHub
 
@@ -69,11 +73,17 @@ flowchart TD
 ![add collaborators button](screenshots/image-2.png)
 5. Teammates accept the invitation from GitHub/email. The leader opens **Code → HTTPS → Copy URL** and shares this URL with the group. Everyone must clone the same team repository. Do not fork or download the ZIP.
 
-**Check:** all teammates can open the private team repository while signed in. The files `README.md`, `meetup.md`, `.gitignore` and this guide should appear if the instructor has added the guide to the template.
+> [!IMPORTANT]
+> **Check:** all teammates can open the private team repository while signed in. The files `README.md`, `meetup.md`, `.gitignore` and this guide should appear.
 
 ## 3. Clone the repository (everyone)
 
-Open a terminal in your usual projects folder (not inside another Git repository). The commands below use a fictional team leader, `TEAM_LEADER`, and team 01. **Replace `TEAM_LEADER` and `01` with your team's actual values, or paste the copied HTTPS URL after `git clone`.** Run one command per line. The `cd` folder must match the actual repository name.
+Open a terminal in your usual projects folder (not inside another Git repository). The commands below use a fictional team leader, `TEAM_LEADER`, and team 01.
+
+> [!IMPORTANT]
+> **Replace `TEAM_LEADER` and `01` with your team's actual values, or paste the copied HTTPS URL after `git clone`.**
+
+Run one command per line. The `cd` folder must match the actual repository name.
 
 ```bash
 git clone https://github.com/TEAM_LEADER/student-survival-guide-team-01.git
@@ -85,11 +95,15 @@ git log --oneline -5
 
 Open the cloned folder in VS Code: `code .` if available, otherwise File → Open Folder and choose the cloned folder. Use the VS Code terminal in that folder for the rest of the workshop.
 
-**Check:** `git status` shows branch `main` and a clean working tree. `origin` in `git remote -v` points to your TEAM repository, not the instructor's template.
+> [!IMPORTANT]
+> **Check:** `git status` shows branch `main` and a clean working tree. `origin` in `git remote -v` points to your TEAM repository, not the instructor's template.
 
 ## 4. Make your own branch and first commit (everyone)
 
-Choose a unique lowercase identifier (e.g. your first name plus initial). The example below uses `alex` and a study topic. Replace `alex` consistently in your branch and filename with your identifier. Each teammate must use a different branch and file. Leave `meetup.md` unchanged for now.
+Choose a unique lowercase identifier (e.g. your first name plus initial). The example below uses `alex` and a study topic. Replace `alex` consistently in your branch and filename with your identifier.
+
+> [!IMPORTANT]
+> Each teammate must use a different branch and file. Leave `meetup.md` unchanged for now.
 
 ```bash
 git switch main
@@ -117,7 +131,11 @@ git status
 git log --oneline -5
 ```
 
-**Check:** before `git add`, your new file is untracked. After adding it, it is staged. After committing, you have a clean working tree and a new commit on your branch. `git diff` shows unstaged edits to tracked files; it does not show the contents of brand-new untracked files. `git diff --staged` shows what you are about to commit. Press `q` if Git opens a pager.
+> [!IMPORTANT]
+> **Check:** before `git add`, your new file is untracked. After adding it, it is staged. After committing, you have a clean working tree and a new commit on your branch.
+
+> [!TIP]
+> `git diff` shows unstaged edits to tracked files; it does not show the contents of brand-new untracked files. `git diff --staged` shows what you are about to commit. Press `q` if Git opens a pager.
 
 ## 5. Push your branch (everyone)
 
@@ -125,9 +143,16 @@ git log --oneline -5
 git push -u origin add-alex-tips
 ```
 
-Use your own exact branch name. `-u` sets the upstream; later pushes on that branch can be simply `git push`.
+Use your own exact branch name.
 
-**Check:** refresh the team repo on GitHub; your branch should be listed. If you see an authentication or permission error, verify the correct GitHub account and accepted invitation before trying again.
+> [!TIP]
+> `-u` sets the upstream; later pushes on that branch can be simply `git push`.
+
+> [!IMPORTANT]
+> **Check:** refresh the team repo on GitHub; your branch should be listed.
+
+> [!TIP]
+> If you see an authentication or permission error, verify the correct GitHub account and accepted invitation before trying again.
 
 ## 6. Open, review and merge pull requests (everyone)
 
@@ -152,11 +177,15 @@ git status
 git log --oneline -5
 ```
 
-**Check:** the team repository's `main` and your local folder contain each student's unique `tips-*.md` file. The first commit, branch, push and PR together count as your contribution; there is no need to create a second tips branch.
+> [!IMPORTANT]
+> **Check:** the team repository's `main` and your local folder contain each student's unique `tips-*.md` file. The first commit, branch, push and PR together count as your contribution; there is no need to create a second tips branch.
 
 ## 7. Team challenge: intentionally create a merge conflict
 
-A conflict happens when Git cannot automatically combine competing edits to the same part of a file. Pick two teammates, A and B. A third teammate can review and help. Both must start from the same updated `main` with exactly `Meetup: TBD` in `meetup.md`. **Do not merge either conflict PR until BOTH branches are created, edited, committed and pushed.**
+A conflict happens when Git cannot automatically combine competing edits to the same part of a file. Pick two teammates, A and B. A third teammate can review and help. Both must start from the same updated `main` with exactly `Meetup: TBD` in `meetup.md`.
+
+> [!WARNING]
+> **Do not merge either conflict PR until BOTH branches are created, edited, committed and pushed.**
 
 ### A: make your change
 
@@ -226,7 +255,11 @@ git push
 git status
 ```
 
-If `git diff --staged` is empty because your chosen text matches your branch, the merge still needs a commit. Check `git status` for “all conflicts fixed but you are still merging”. If you get stuck before committing, `git merge --abort` cancels the in-progress merge (start clean). Ask a helper rather than force pushing or resetting.
+> [!NOTE]
+> If `git diff --staged` is empty because your chosen text matches your branch, the merge still needs a commit. Check `git status` for “all conflicts fixed but you are still merging”.
+
+> [!WARNING]
+> If you get stuck before committing, `git merge --abort` cancels the in-progress merge (start clean). Ask a helper rather than force pushing or resetting.
 
 Refresh B's PR, review the resolved file, and merge it. Everyone syncs:
 
@@ -236,7 +269,8 @@ git pull --ff-only
 git status
 ```
 
-**Final check:** all tips files exist, `meetup.md` has one agreed line with no markers, and everyone's working tree is clean.
+> [!IMPORTANT]
+> **Final check:** all tips files exist, `meetup.md` has one agreed line with no markers, and everyone's working tree is clean.
 
 ## 8. Quick command reference
 
@@ -301,7 +335,8 @@ So far, we've used Git and GitHub to share code and review pull requests. But im
 - **CD (Continuous Delivery):** Automates the process of preparing tested code for release, typically with a manual approval before deployment.
 - **CD (Continuous Deployment):** Automatically deploys changes that pass all required checks without manual approval.
 
-GitHub does not automatically test every repository. Developers must configure the checks they want to run.
+> [!NOTE]
+> GitHub does not automatically test every repository. Developers must configure the checks they want to run.
 
 ### How CI/CD fits into our Git workflow
 
@@ -447,7 +482,8 @@ jobs:
           python -m pytest
 ```
 
-This assumes the repository contains tests that `pytest` can discover and that no additional project dependencies are required.
+> [!NOTE]
+> This assumes the repository contains tests that `pytest` can discover and that no additional project dependencies are required.
 
 Every time someone opens or updates a pull request targeting `main`, GitHub Actions runs the test workflow and reports the results.
 
