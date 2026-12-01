@@ -30,10 +30,12 @@ Git records versions of files on your computer. GitHub hosts repositories online
 
 ## 2. Create your team repository (team leader only)
 
-1. Form a group of 2–3 and choose one leader. Assign each group a team number.
+1. Form a group of 2–3 (ideally pairs) and choose one leader. Assign each group a team number.
 2. Open the instructor's public starter template link. If you are reading this guide in the starter template on GitHub, you are already there.
 3. Click **Use this template → Create a new repository**. Choose your personal account as owner, name the repository `student-survival-guide-team-01` (replace `01` with your team number), select **Private**, leave Include all branches unchecked, and create it.
+![Use this template button location](screenshots\image.png)
 4. Open the NEW team repository (not the instructor's template). Go to **Settings → Collaborators → Add people** (labels may vary). Search each teammate's exact GitHub username and send invitations.
+![add collaborators button](screenshots\image-2.png)
 5. Teammates accept the invitation from GitHub/email. The leader opens **Code → HTTPS → Copy URL** and shares this URL with the group. Everyone must clone the same team repository. Do not fork or download the ZIP.
 
 **Check:** all teammates can open the private team repository while signed in. The files `README.md`, `meetup.md`, `.gitignore` and this guide should appear if the instructor has added the guide to the template.
@@ -100,6 +102,7 @@ Use your own exact branch name. `-u` sets the upstream; later pushes on that bra
 
 ### Author
 1. Open your team repository on GitHub. Click **Compare & pull request** if shown, or **Pull requests → New pull request**.
+![pull request button location](screenshots\image-1.png)
 2. Base: `main` (destination). Compare: `add-alex-tips` (your branch).
 3. Title: `Add student tips`. Description: what you added and how you checked it.
 4. Click **Create pull request** and send the PR link to a teammate.
@@ -253,3 +256,212 @@ git status
 - CI (continuous integration) runs automated checks such as tests; CD (continuous delivery/deployment) automates release or deployment when configured. GitHub Actions can run checks on PRs.
 
 Continue practising: [Pro Git](https://git-scm.com/book/en/v2), [GitHub Skills](https://skills.github.com/), [Learn Git Branching](https://learngitbranching.js.org/), [GitHub PR documentation](https://docs.github.com/en/pull-requests), [GitHub Actions](https://docs.github.com/en/actions).
+
+
+## 11. Optional Advanced Topic: CI/CD with GitHub Actions
+
+**For those who finish early or want to learn more.**
+
+### What is CI/CD, and why does it matter?
+
+So far, we've used Git and GitHub to share code and review pull requests. But imagine working on a larger project: how do you know that a teammate's change hasn't broken something?
+
+- **CI (Continuous Integration):** Automatically runs checks whenever developers push changes or open pull requests. These checks can include automated tests, code formatting, and building the project.
+- **CD (Continuous Delivery):** Automates the process of preparing tested code for release, typically with a manual approval before deployment.
+- **CD (Continuous Deployment):** Automatically deploys changes that pass all required checks without manual approval.
+
+GitHub does not automatically test every repository. Developers must configure the checks they want to run.
+
+### How CI/CD fits into our Git workflow
+
+```text
+Create a branch
+      |
+Make changes and commit
+      |
+Push to GitHub
+      |
+Open a Pull Request
+      |
+GitHub Actions runs automated checks
+      |
+  +---+---+
+  |       |
+ PASS     FAIL
+  |       |
+Review   Fix issues
+  |       |
+Merge  Push again
+  |
+Optional deployment (CD)
+```
+
+In professional development, teams can configure GitHub to require certain automated checks to pass before a pull request can be merged.
+
+### Key GitHub Actions concepts
+
+| Concept | Explanation |
+| --- | --- |
+| Workflow | An automated process defined in a YAML file inside `.github/workflows/`. |
+| Trigger | An event that starts a workflow, such as a push or pull request. |
+| Job | A collection of steps executed together. |
+| Runner | The machine that executes the job, such as a GitHub-hosted Linux environment. |
+| Step | An individual command or action within a job. |
+| Action | A reusable component that performs a specific task. |
+| Status check | The result displayed on a commit or pull request indicating whether the automated checks passed. |
+
+### Example: Adding CI to our Student Survival Guide
+
+We could configure GitHub to automatically check our workshop repository whenever someone submits a pull request.
+
+To do this, we would create a file called:
+
+`.github/workflows/ci.yml`
+
+With the following content:
+
+```yaml
+name: Check Student Survival Guide
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-guide:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Verify required files
+        run: |
+          test -f README.md
+          test -f meetup.md
+
+      - name: Check for merge conflict markers
+        run: |
+          if grep -Eq '^(<<<<<<< |=======|>>>>>>> )' meetup.md; then
+            echo "Unresolved merge conflict markers found"
+            exit 1
+          fi
+          echo "Guide checks passed"
+```
+
+**What happens when someone opens a pull request?**
+
+1. GitHub detects the pull request targeting `main`.
+2. GitHub Actions starts the workflow on a Linux runner.
+3. The workflow downloads the repository files using `actions/checkout`.
+4. It checks that `README.md` and `meetup.md` exist.
+5. It checks that `meetup.md` does not contain unresolved Git merge conflict markers.
+6. GitHub displays whether the checks passed or failed on the pull request.
+
+If a check fails, developers can inspect the logs under the **Checks** tab of the pull request or the repository's **Actions** tab.
+
+This example is intentionally simple. It does not catch every possible mistake, but it demonstrates how automated checks can support the collaboration workflow we just learned.
+
+### What does CI look like in real software development?
+
+In a larger software project, GitHub Actions can do much more than check whether files exist.
+
+**Python projects:**
+- Install Python and project dependencies.
+- Run code formatters and linters.
+- Execute automated unit tests using `pytest`.
+- Check that the application builds successfully.
+- Report failures directly on pull requests.
+
+**JavaScript/TypeScript projects:**
+- Install dependencies using `npm ci`.
+- Run automated tests using `npm test`.
+- Check code quality using ESLint.
+- Build the application using `npm run build`.
+- Optionally deploy the application after successful checks.
+
+**Example Python CI workflow:**
+
+```yaml
+name: Python Tests
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install pytest
+
+      - name: Run tests
+        run: |
+          python -m pytest
+```
+
+This assumes the repository contains tests that `pytest` can discover and that no additional project dependencies are required.
+
+Every time someone opens or updates a pull request targeting `main`, GitHub Actions runs the test workflow and reports the results.
+
+### Advanced concepts worth knowing
+
+**Branch Protection and Rulesets**
+
+GitHub can enforce rules that prevent developers from merging changes until required checks pass or another developer approves the pull request.
+
+**Matrix Testing**
+
+A single workflow can run tests across multiple operating systems or programming language versions to verify compatibility.
+
+**Artifacts and Caching**
+
+Workflows can save build outputs as artifacts and cache dependencies to reduce repeated installation time.
+
+**Secrets and Permissions**
+
+Workflows sometimes need credentials to interact with external services. GitHub provides secret-management features for this purpose. Workflows should use only the permissions they need, and credentials should never be committed to the repository.
+
+**Automated Deployment**
+
+Once a project passes its checks, a configured CD workflow can automatically deploy an application to a hosting platform.
+
+### Does passing CI mean the code is correct?
+
+Not necessarily.
+
+Automated checks can catch problems that developers have specifically configured them to detect, but they cannot guarantee that the software is bug-free, secure, or meets every requirement.
+
+This is why professional development workflows often combine:
+
+- Automated testing
+- Code reviews
+- Branch protection
+- Manual testing
+- Continuous integration
+
+
+### Further Reading
+
+- [Understanding GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions)
+- [GitHub Actions Workflow Syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [GitHub Actions Quickstart](https://docs.github.com/en/actions/get-started/quickstart)
