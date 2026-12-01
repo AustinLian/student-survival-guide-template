@@ -33,9 +33,9 @@ Git records versions of files on your computer. GitHub hosts repositories online
 1. Form a group of 2–3 (ideally pairs) and choose one leader. Assign each group a team number.
 2. Open the instructor's public starter template link. If you are reading this guide in the starter template on GitHub, you are already there.
 3. Click **Use this template → Create a new repository**. Choose your personal account as owner, name the repository `student-survival-guide-team-01` (replace `01` with your team number), select **Private**, leave Include all branches unchecked, and create it.
-![Use this template button location](screenshots\image.png)
+![Use this template button location](screenshots/image.png)
 4. Open the NEW team repository (not the instructor's template). Go to **Settings → Collaborators → Add people** (labels may vary). Search each teammate's exact GitHub username and send invitations.
-![add collaborators button](screenshots\image-2.png)
+![add collaborators button](screenshots/image-2.png)
 5. Teammates accept the invitation from GitHub/email. The leader opens **Code → HTTPS → Copy URL** and shares this URL with the group. Everyone must clone the same team repository. Do not fork or download the ZIP.
 
 **Check:** all teammates can open the private team repository while signed in. The files `README.md`, `meetup.md`, `.gitignore` and this guide should appear if the instructor has added the guide to the template.
@@ -102,7 +102,7 @@ Use your own exact branch name. `-u` sets the upstream; later pushes on that bra
 
 ### Author
 1. Open your team repository on GitHub. Click **Compare & pull request** if shown, or **Pull requests → New pull request**.
-![pull request button location](screenshots\image-1.png)
+![pull request button location](screenshots/image-1.png)
 2. Base: `main` (destination). Compare: `add-alex-tips` (your branch).
 3. Title: `Add student tips`. Description: what you added and how you checked it.
 4. Click **Create pull request** and send the PR link to a teammate.
