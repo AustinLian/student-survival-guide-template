@@ -1,6 +1,26 @@
-# CSUS Git & GitHub Workshop
+ <div align="center">
 
-**Western Student Survival Guide | December 1, 2026 | 6:30–8:00 PM**
+# Git & GitHub Workshop
+
+
+**Computer Science Undergraduate Society**
+
+December 1, 2026 · 6:30–8:00 PM
+
+</div>
+
+---
+
+## Workshop navigation
+
+| Getting started | Hands-on activities | Reference |
+| --- | --- | --- |
+| [0. Setup](#0-before-the-workshop) | [4. Branch & commit](#4-make-your-own-branch-and-first-commit-everyone) | [8. Git commands](#8-quick-command-reference) |
+| [1. Git vs. GitHub](#1-git-vs-github) | [5. Push changes](#5-push-your-branch-everyone) | [9. Troubleshooting](#9-troubleshooting) |
+| [2. Team repository](#2-create-your-team-repository-team-leader-only) | [6. Pull requests](#6-open-review-and-merge-pull-requests-everyone) | [10. Next steps](#10-after-the-workshop) |
+| [3. Clone repository](#3-clone-the-repository-everyone) | [7. Merge conflicts](#7-team-challenge-intentionally-create-a-merge-conflict) | [11. Advanced CI/CD](#11-optional-advanced-topic-cicd-with-github-actions) |
+
+---
 
 By the end, you will have cloned a real repository, committed your own changes, opened and reviewed a pull request, and resolved a merge conflict with a teammate. No programming experience is required for the Markdown exercises.
 
@@ -26,7 +46,18 @@ git config --global user.email
 
 Git records versions of files on your computer. GitHub hosts repositories online so teams can share work. A repository contains files and Git history. A commit records a snapshot of staged changes. A branch is a separate line of development; `main` is the shared version of our project.
 
-**Working files → `git add` → staging area → `git commit` → local history → `git push` → GitHub**. `git pull` brings remote changes into your current branch. A pull request (PR) is a request to merge changes into another branch; it is created on GitHub, not with `git pull`.
+```mermaid
+flowchart TD
+    A["Working Directory"] -->|git add| B["Staging Area"]
+    B -->|git commit| C["Local Repository"]
+    C -->|git push| D["GitHub Repository"]
+    D -->|git pull| A
+
+    style A fill:#64748b,color:#fff
+    style B fill:#bf8700,color:#fff
+    style C fill:#238636,color:#fff
+    style D fill:#0969da,color:#fff
+```
 
 ## 2. Create your team repository (team leader only)
 
@@ -274,26 +305,23 @@ GitHub does not automatically test every repository. Developers must configure t
 
 ### How CI/CD fits into our Git workflow
 
-```text
-Create a branch
-      |
-Make changes and commit
-      |
-Push to GitHub
-      |
-Open a Pull Request
-      |
-GitHub Actions runs automated checks
-      |
-  +---+---+
-  |       |
- PASS     FAIL
-  |       |
-Review   Fix issues
-  |       |
-Merge  Push again
-  |
-Optional deployment (CD)
+```mermaid
+flowchart TD
+    A[Create a branch] --> B[Make changes and commit]
+    B --> C[Push to GitHub]
+    C --> D[Open a pull request]
+    D --> E[GitHub Actions runs checks]
+    E --> F{Checks passed?}
+    F -->|Yes| G[Code review]
+    F -->|No| H[Fix issues]
+    H --> B
+    G --> I[Merge into main]
+    I --> J[Optional deployment]
+
+    style G fill:#238636,color:#fff
+    style H fill:#da3633,color:#fff
+    style I fill:#238636,color:#fff
+    style E fill:#0969da,color:#fff
 ```
 
 In professional development, teams can configure GitHub to require certain automated checks to pass before a pull request can be merged.
